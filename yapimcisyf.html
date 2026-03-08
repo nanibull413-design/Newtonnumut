@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umut Can ÖZDEMİR | Producer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --deep-blue: #0f172a; --mavi: #3b82f6; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            margin: 0; padding: 0; font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(-45deg, #1e1b4b, #064e3b, #450a0a, #1e1b4b);
+            background-size: 400% 400%;
+            animation: eliteFlow 10s ease infinite;
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; color: #f8fafc;
+        }
+
+        @keyframes eliteFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .elite-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(35px);
+            padding: 65px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        /* KUTUNUN ÜSTÜNDEKİ PARLAYAN İG ETİKETİM */
+        .ig-badge {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #fff;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: #fff;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            animation: badgeGlow 2s ease-in-out infinite alternate;
+            z-index: 20;
+        }
+        @keyframes badgeGlow { from { box-shadow: 0 0 10px rgba(255,255,255,0.2); } to { box-shadow: 0 0 30px rgba(255,255,255,0.6); transform: translateX(-50%) translateY(-5px); } }
+
+        .title-brand {
+            font-size: 1.8rem; font-weight: 800; color: #fff;
+            margin-bottom: 30px; letter-spacing: 5px;
+            text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: inline-block; padding-bottom: 10px; margin-top: 10px;
+        }
+
+        .main-message { font-size: 1.2rem; line-height: 2; font-weight: 300; letter-spacing: 1px; color: #cbd5e1; }
+        
+        .highlight-name {
+            font-weight: 900; color: #fff;
+            animation: softGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes softGlow {
+            from { text-shadow: 0 0 5px rgba(255,255,255,0.2); color: #fff; }
+            to { text-shadow: 0 0 15px var(--mavi); color: #94a3b8; }
+        }
+
+        .tek-word { font-weight: 900; letter-spacing: 3px; color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 2px 10px; margin-left: 5px; }
+
+        .producer-note { margin-top: 50px; position: relative; }
+        .note-header { font-size: 0.9rem; letter-spacing: 8px; color: #94a3b8; margin-bottom: 20px; font-weight: 500; }
+        .salutation { font-size: 1.4rem; font-weight: 300; margin-bottom: 10px; font-style: italic; }
+        .identity { font-size: 1.5rem; font-weight: 900; color: #fff; letter-spacing: 2px; }
+
+        .maeo-footer { font-size: 0.9rem; letter-spacing: 15px; margin-top: 30px; color: rgba(255,255,255,0.2); font-weight: 900; }
+
+        .back-link {
+            margin-top: 50px; display: inline-block; padding: 12px 35px;
+            background: transparent; color: #fff; text-decoration: none;
+            font-weight: 500; border-radius: 0; border: 1px solid #fff;
+            transition: 0.4s; letter-spacing: 3px; font-size: 0.8rem;
+        }
+        .back-link:hover { background: #fff; color: #000; letter-spacing: 6px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="elite-card">
+        <div class="ig-badge">İG:@caninho77</div>
+
+        <div class="title-brand">Umut Can ÖZDEMİR  ZERO.INC</div>
+        
+        <p class="main-message">
+            Bu projenin yapımcısı ve geliştiricisi <span class="highlight-name">Umut Can Özdemir</span>'dir. <br>
+            Dijital yapısı <span class="tek-word">TEK</span> başına inşa edilmiştir.
+        </p>
+        
+        <p style="font-size: 0.75rem; color: #64748b; margin-top: 15px; letter-spacing: 1px;">
+            Newton Yayınları Resmi Sayfası Değildir
+        </p>
+
+        <div class="producer-note">
+            <div class="note-header">YAPIMCININ NOTU</div>
+            <p class="salutation">Kerim Hocaya selamlarr hocam görüldü atıp durmayınn,</p>
+            <p class="identity">Umut Can ÖZDEMİR 884 | 8-G</p>
+        </div>
+        
+        <div class="maeo-footer">MAEO</div>
+
+        <a href="index.html" class="back-link">GERİ DÖN</a>
+    </div>
+
+</body>
+</html>

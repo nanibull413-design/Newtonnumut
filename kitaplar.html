@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Newton Yayınları | Kitaplarımız </title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --mavi: #1466eb; --beyaz: #ffffff; --koyu: #0f172a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* ARKA PLAN VE PARILTI AKIŞI */
+        body {
+            margin: 0; padding: 0; font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(-45deg, #0f172a, #075985, #0d9488, #1e3a8a);
+            background-size: 400% 400%;
+            animation: renkAkis 15s ease infinite;
+            min-height: 100vh; overflow-x: hidden; position: relative;
+        }
+
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 70%);
+            background-size: 200% 100%; z-index: 0; pointer-events: none;
+            animation: pariltiAkis 4s linear infinite;
+        }
+
+        @keyframes pariltiAkis { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes renkAkis { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* HEADER */
+        header {
+            padding: 15px 50px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* LOGO AYARI (OPAKLIK ARTIRILDI) */
+        .header-logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { 
+            height: 45px; width: auto; 
+            margin-right: 12px;
+            /* LOGO ŞEFFAF OLDUĞU İÇİN OPAKLIĞI %90 YAPTIK */
+            opacity: 0.9 !important; 
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+        }
+        .mini-logo-text { font-weight: 900; color: #fff; font-size: 1.3rem; letter-spacing: -1px; }
+        .mini-logo-text span { color: var(--mavi); }
+
+        /* ARAMA KUTUSU */
+        .search-container { position: absolute; left: 50%; transform: translateX(-50%); width: 380px; }
+        .search-input {
+            width: 100%; padding: 12px 25px; border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: #fff; outline: none; font-family: 'Montserrat'; font-weight: 600;
+            transition: 0.4s; backdrop-filter: blur(10px);
+        }
+        .search-input:focus {
+            background: rgba(255,255,255,0.2);
+            border-color: var(--beyaz);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        /* ANA SAYFA BUTONU */
+        .home-btn { 
+            color: #fff; text-decoration: none; font-weight: 800; font-size: 0.75rem; 
+            padding: 10px 22px; border-radius: 50px; 
+            background: var(--mavi);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .home-btn:hover { 
+            transform: scale(1.1);
+            background: #fff; color: var(--koyu);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.5);
+        }
+
+        /* KARTLAR */
+        .container { max-width: 1200px; margin: 60px auto; padding: 0 20px; position: relative; z-index: 5; }
+        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px; }
+
+        .book-card {
+            background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; padding: 25px; text-align: center; transition: 0.5s; backdrop-filter: blur(10px);
+        }
+        .book-card:hover { transform: translateY(-15px); border-color: var(--mavi); background: rgba(255,255,255,0.12); }
+
+        .book-cover { height: 280px; background: rgba(255,255,255,0.03); border-radius: 15px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-weight: 900; color: rgba(255,255,255,0.1); border: 2px dashed rgba(255,255,255,0.1); font-size: 2rem; }
+        .book-title { color: #fff; font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+        .book-cat { color: var(--mavi); font-size: 0.8rem; font-weight: 900; text-transform: uppercase; }
+
+        footer { padding: 50px; text-align: center; color: rgba(255,255,255,0.2); font-size: 0.75rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="header-logo-container">
+            <img src="logo.png" class="logo-img" alt="Logo">
+            <div class="mini-logo-text">NEWTON <span>KİTAPLAR</span></div>
+        </a>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Kitap ara..." oninput="filterBooks()">
+        </div>
+
+        <a href="index.html" class="home-btn">ANA SAYFA</a>
+    </header>
+
+    <div class="container">
+        <div class="book-grid" id="bookGrid">
+            <div class="book-card">
+                <div class="book-cover">Adım Adım Zirveye</div>
+                <h3 class="book-title">LGS Matematik Adım Adım</h3>
+                <span class="book-cat">Matematik</span>
+            </div>
+            <div class="book-card">
+                <div class="book-cover">ALLSTAR</div>
+                <h3 class="book-title">LGS Fen Bilimleri Allstar</h3>
+                <span class="book-cat">Fen</span>
+            </div>
+            <div class="book-card">
+                <div class="book-cover">Adım Adım Zirveye</div>
+                <h3 class="book-title">LGS Türkçe Adım Adım</h3>
+                <span class="book-cat">Türkçe</span>
+            </div>
+            <div class="book-card">
+                <div class="book-cover">ADIM ADIM</div>
+                <h3 class="book-title">LGS Sosyal Bilgiler Adım Adım</h3>
+                <span class="book-cat">Sosyal</span>
+            </div>
+            <div class="book-card">
+                <div class="book-cover">İNGİLİZCE</div>
+                <h3 class="book-title">LGS İngilizce</h3>
+                <span class="book-cat">İngilizce</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterBooks() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('bookGrid');
+            const cards = grid.getElementsByClassName('book-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].querySelector('.book-title').innerText.toLowerCase();
+                const cat = cards[i].querySelector('.book-cat').innerText.toLowerCase();
+                if (title.includes(input) || cat.includes(input)) {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+    <footer><p>Umut Can Özdemir | 8/G 884 - MAEO</p></footer>
+</body>
+</html>

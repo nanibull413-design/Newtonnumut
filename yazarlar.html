@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Newton Yayınları | Yazarlarımız</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --mor: #a855f7; --mavi: #3b82f6; --altin: #fbbf24; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* MOR ARKA PLAN */
+        body {
+            margin: 0; padding: 0; font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(-45deg, #0f172a, #581c87, #2e1065, #1e3a8a);
+            background-size: 400% 400%;
+            animation: renkAkis 15s ease infinite;
+            min-height: 100vh; overflow-x: hidden; color: #fff;
+        }
+
+        @keyframes renkAkis { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* HEADER */
+        header {
+            padding: 15px 50px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(168,85,247,0.3);
+        }
+
+        .logo-text { font-weight: 900; font-size: 1.3rem; text-decoration: none; color: #fff; }
+        .logo-text span { color: var(--mor); }
+
+        .home-btn { 
+            color: #fff; text-decoration: none; font-weight: 800; font-size: 0.8rem; 
+            padding: 10px 25px; border-radius: 50px; background: var(--mor);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4); transition: 0.4s;
+        }
+        .home-btn:hover { background: #fff; color: #000; transform: scale(1.1); }
+
+        /* İÇERİK */
+        .container { max-width: 1100px; margin: 80px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 3rem; font-weight: 900; margin-bottom: 80px; letter-spacing: -2px; }
+        .section-title span { color: var(--mor); }
+
+        .authors-grid { display: flex; justify-content: center; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+
+        /* KARTLAR */
+        .author-card {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px; padding: 35px 30px; text-align: center; width: 300px; 
+            backdrop-filter: blur(10px); transition: 0.5s;
+        }
+
+        .king-card {
+            transform: translateY(-40px);
+            border: 2px solid var(--altin) !important;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.2);
+            background: rgba(251, 191, 36, 0.08);
+            position: relative;
+        }
+
+        .crown {
+            position: absolute; top: -45px; left: 50%; transform: translateX(-50%);
+            font-size: 50px; filter: drop-shadow(0 0 15px var(--altin));
+            animation: crownFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes crownFloat { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+
+        .img-circle { 
+            width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 20px; 
+            border: 3px solid var(--mor); background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .king-card .img-circle { border-color: var(--altin); }
+
+        .author-name { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+        .author-title { color: var(--mor); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 25px; }
+        .king-card .author-title { color: var(--altin); }
+
+        /* YENİ: HOCAYI TANI BUTONU */
+        .info-btn {
+            display: inline-block; width: 100%; padding: 12px; border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem;
+            transition: 0.3s; cursor: pointer;
+        }
+        .info-btn:hover {
+            background: var(--mor);
+            border-color: var(--mor);
+            box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+        }
+
+        /* BUTON*/
+        .king-btn:hover {
+            background: var(--altin) !important;
+            border-color: var(--altin) !important;
+            color: #000 !important;
+            box-shadow: 0 5px 20px rgba(251, 191, 36, 0.5) !important;
+        }
+
+        footer { padding: 50px; text-align: center; opacity: 0.3; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-text">NEWTON <span>YAZARLAR</span></a>
+        <a href="index.html" class="home-btn">ANA SAYFA</a>
+    </header>
+
+    <div class="container">
+        <h1 class="section-title"> Matematik Uzman <span>Kadromuz</span></h1>
+
+        <div class="authors-grid">
+            <div class="author-card">
+                <div class="img-circle">👤</div>
+                <h3 class="author-name">Levent TAYYAR</h3>
+                <p class="author-title">Matematik Hocası</p>
+                <a href="#" class="info-btn">Hocayı Tanı</a>
+            </div>
+
+            <div class="author-card king-card">
+                <div class="crown">👑</div>
+                <div class="img-circle">👤</div>
+                <h3 class="author-name">Kerim UZUNTAŞ</h3>
+                <p class="author-title">The Best Math Teacher</p>
+                <a href="#" class="info-btn king-btn">Hocayı Tanı</a>
+            </div>
+
+            <div class="author-card">
+                <div class="img-circle">👤</div>
+                <h3 class="author-name">Mehmet Ali DEMİR</h3>
+                <p class="author-title">Matematik Hocası</p>
+                <a href="#" class="info-btn">Hocayı Tanı</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>Umuttcann | Newton Yayınları © 2026</footer>
+</body>
+</html>

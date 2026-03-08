@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton Yayınları | Rainbow Peak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --mavi: #3b82f6; --altin: #fbbf24; --beyaz: #ffffff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* RENGARENK (PEMBE YOK) AKICI ARKA PLAN */
+        body {
+            margin: 0; padding: 0; font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(-45deg, #e74c3c, #f1c40f, #2ecc71, #3498db, #9b59b6, #e74c3c);
+            background-size: 500% 500%;
+            animation: rainbowFlow 12s ease infinite;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+            overflow-x: hidden; color: #fff; position: relative;
+        }
+
+        /* IŞIK SÜZÜLÜM KATMANI (PARILTI) */
+        body::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 70%);
+            background-size: 200% 100%; z-index: 1; pointer-events: none;
+            animation: pariltiAkis 4s linear infinite;
+        }
+
+        @keyframes rainbowFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pariltiAkis {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .container { width: 100%; max-width: 1200px; text-align: center; padding: 60px 20px; position: relative; z-index: 10; }
+
+        .header-title {
+            font-size: 4.8rem; font-weight: 900; margin-bottom: 40px;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+            animation: titlePulse 3s ease-in-out infinite alternate;
+        }
+        @keyframes titlePulse { from { transform: scale(1); } to { transform: scale(1.03); text-shadow: 0 0 60px rgba(255, 255, 255, 0.6); } }
+        .header-title span { color: var(--mavi); }
+
+        /* BUTONLAR */
+        .nav-buttons { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-bottom: 80px; }
+        .row { display: flex; gap: 40px; justify-content: center; width: 100%; }
+
+        .btn-link {
+            padding: 18px 42px; border-radius: 18px; text-decoration: none;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; font-weight: 900; font-size: 1rem;
+            backdrop-filter: blur(12px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase; letter-spacing: 2px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .btn-link:hover { background: #fff; color: #34495e; transform: translateY(-8px) scale(1.06); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+        /* ALTIN YILDIZ BUTONU - PULSAR VE DÖNEBİLİR*/
+        .star-box {
+            width: 60px; height: 60px; border-radius: 50%;
+            background: rgba(251, 191, 36, 0.15); border: 2px solid var(--altin);
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-size: 1.8rem; color: var(--altin);
+            margin: 15px auto 0; transition: 0.5s;
+            box-shadow: 0 0 25px var(--altin);
+            animation: starPulse 2.5s infinite alternate;
+        }
+        @keyframes starPulse { 0% { box-shadow: 0 0 15px var(--altin); } 50% { box-shadow: 0 0 35px var(--altin); transform: scale(1.1); } 100% { box-shadow: 0 0 15px var(--altin); } }
+        .star-box:hover { transform: scale(1.2) rotate(144deg); background: var(--altin); color: #000; box-shadow: 0 0 50px var(--altin); }
+
+        .section-title { font-size: 3rem; font-weight: 900; margin-bottom: 60px; text-transform: uppercase; letter-spacing: -2px; }
+
+        /* KARTLAR */
+        .cards-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .card {
+            background: rgba(255,255,255,0.05); border-radius: 35px;
+            width: 320px; height: 420px; padding: 45px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); position: relative; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .card::before {
+            content: ""; position: absolute; top: -100%; left: -100%; width: 300%; height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 80%);
+            transition: 0.5s; z-index: -1;
+        }
+        .card:hover { transform: translateY(-20px) scale(1.02); background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.5); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+        .card:hover::before { top: -50%; left: -50%; }
+        
+        .card-top { font-weight: 900; font-size: 1.8rem; letter-spacing: 3px; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+        .card-bottom { font-weight: 700; font-size: 1.3rem; color: #fff; opacity: 0.8; }
+
+        footer { margin-top: 100px; padding: 50px; opacity: 0.4; font-size: 0.9rem; letter-spacing: 5px; font-weight: 900; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="header-title">NEWTON <span>YAYINLARI</span></h1>
+
+        <div class="nav-buttons">
+            <div class="row">
+                <a href="kitaplar.html" class="btn-link">KİTAPLARIMIZ</a>
+                <a href="yazarlar.html" class="btn-link">YAZARLARIMIZ</a>
+            </div>
+            <a href="tanitim.html" class="btn-link" style="padding: 16px 55px;">TANITIM</a>
+            
+            <a href="yapimcisyf.html" class="star-box">⭐</a>
+        </div>
+
+        <h2 class="section-title">Öne Çıkan Eserlerimiz</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-top">Adım Adım Zirveye</div>
+                <div class="card-bottom">Matematik</div>
+            </div>
+            <div class="card">
+                <div class="card-top">Adım Adım Zirveye</div>
+                <div class="card-bottom">Fen Bilimleri</div>
+            </div>
+            <div class="card">
+                <div class="card-top">Adım Adım Zirveye</div>
+                <div class="card-bottom">Türkçe</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>UMUT CAN ÖZDEMİR | 8/G - 884|ig:@caninho77</footer>
+
+</body>
+</html>
